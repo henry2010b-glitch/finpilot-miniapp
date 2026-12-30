@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinPilot — заявка на тестирование</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { --bg:#f7f7f1; --ink:#173b2d; --muted:#68766d; --line:#dce3d9; --accent:#a9bea8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,Arial,sans-serif; }
+    main { max-width:560px; margin:0 auto; padding:26px 20px 40px; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:34px; }
+    .brand { font-size:20px; font-weight:750; letter-spacing:-.7px; }
+    .pill { border:1px solid var(--line); border-radius:30px; padding:7px 11px; font-size:11px; color:var(--muted); }
+    .eyebrow { font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:12px; }
+    h1 { font-size:clamp(32px,8vw,46px); line-height:1.04; letter-spacing:-1.8px; margin:0 0 14px; }
+    .intro { color:var(--muted); line-height:1.55; font-size:15px; margin:0 0 26px; }
+    .progress { height:4px; background:#e5e9e1; border-radius:8px; overflow:hidden; margin-bottom:24px; }
+    .progress span { display:block; height:100%; width:20%; background:var(--ink); transition:width .2s; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; }
+    label { display:block; font-size:13px; font-weight:650; margin:0 0 9px; }
+    input, select, textarea { width:100%; border:1px solid var(--line); border-radius:11px; background:#fff; padding:14px; color:var(--ink); font:inherit; font-size:15px; outline:none; }
+    input:focus, select:focus, textarea:focus { border-color:var(--ink); }
+    textarea { min-height:95px; resize:vertical; }
+    .field { margin-bottom:17px; }
+    .hint { font-size:12px; color:var(--muted); margin-top:7px; line-height:1.4; }
+    .actions { display:flex; gap:10px; margin-top:20px; }
+    button { border:0; border-radius:12px; padding:14px 17px; font:inherit; font-weight:700; cursor:pointer; }
+    .primary { background:var(--ink); color:white; flex:1; }
+    .secondary { background:#edf1eb; color:var(--ink); }
+    .check { display:flex; align-items:flex-start; gap:10px; font-size:12px; color:var(--muted); line-height:1.45; }
+    .check input { width:auto; margin-top:2px; }
+    .hidden { display:none; }
+    .success { text-align:center; padding:28px 10px; }
+    .mark { width:54px; height:54px; display:grid; place-items:center; border-radius:50%; background:#e7efe5; font-size:25px; margin:0 auto 18px; }
+    footer { color:var(--muted); font-size:11px; text-align:center; margin-top:20px; }
+    .error { color:#a33; font-size:12px; margin-top:10px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">FinPilot<span style="color:#91a990">.</span></div><div class="pill">EARLY ACCESS</div></div>
+  <section id="formView">
+    <div class="eyebrow">Тестирование MVP</div>
+    <h1>Финансы бизнеса — под контролем.</h1>
+    <p class="intro">Оставьте заявку, чтобы принять участие в тестировании FinPilot и помочь нам сделать сервис полезнее.</p>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="card">
+      <form id="applicationForm">
+        <div class="field">
+          <label for="name">Как к вам обращаться?</label>
+          <input id="name" name="name" placeholder="Ваше имя" required>
+        </div>
+        <div class="field">
+          <label for="email">Электронная почта</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" required>
+        </div>
+        <div class="field">
+          <label for="role">Ваша роль</label>
+          <select id="role" name="role" required>
+            <option value="">Выберите вариант</option>
+            <option>Владелец бизнеса</option><option>Руководитель</option><option>Финансовый специалист</option><option>Фрилансер</option><option>Другое</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="business">Чем занимается ваш бизнес?</label>
+          <select id="business" name="business" required>
+            <option value="">Выберите сферу</option>
+            <option>Агентство</option><option>Студия</option><option>Консалтинг</option><option>Образование</option><option>Другое</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pain">Что сложнее всего в управлении финансами?</label>
+          <textarea id="pain" name="pain" placeholder="Например: планирование платежей, контроль расходов, прогноз остатка..." required></textarea>
+        </div>
+        <div class="field">
+          <label for="feature">Какая функция была бы наиболее полезна?</label>
+          <select id="feature" name="feature" required>
+            <option value="">Выберите функцию</option>
+            <option>Планирование денежных потоков</option><option>Контроль доходов и расходов</option><option>Напоминания о платежах</option><option>Прогноз кассовых разрывов</option><option>Финансовые отчёты</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="frequency">Как часто вы ведёте финансовый учёт?</label>
+          <select id="frequency" name="frequency" required>
+            <option value="">Выберите вариант</option>
+            <option>Ежедневно</option><option>Несколько раз в неделю</option><option>Раз в неделю</option><option>Нерегулярно</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="price">Какой месячный тариф готовы рассмотреть?</label>
+          <select id="price" name="price" required>
+            <option value="">Выберите вариант</option>
+            <option>До 990 ₽</option><option>990–1 990 ₽</option><option>1 990–3 490 ₽</option><option>Более 3 490 ₽</option><option>Пока не готов(а) платить</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="expectation">Что вы хотели бы получить от тестирования?</label>
+          <textarea id="expectation" name="expectation" placeholder="Необязательно"></textarea>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="consent" required><span>Согласен(на) на обработку указанных данных для рассмотрения заявки и связи по поводу тестирования.</span></label>
+        </div>
+        <div class="actions"><button class="primary" type="submit">Отправить заявку</button></div>
+        <div id="error" class="error"></div>
+      </form>
+    </div>
+  </section>
+  <section id="successView" class="card success hidden">
+    <div class="mark">✓</div><h2>Заявка подготовлена</h2>
+    <p class="intro">Интерфейс Mini App работает. Для фактической отправки заявки необходимо подключить серверную часть FinPilot.</p>
+    <button class="secondary" onclick="closeApp()">Вернуться в Telegram</button>
+  </section>
+  <footer>FinPilot · Управляйте денежными потоками осознанно</footer>
+</main>
+<script>
+  const tg = window.Telegram?.WebApp;
+  tg?.ready(); tg?.expand();
+  const form = document.getElementById('applicationForm');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.consent = document.getElementById('consent').checked;
+    // Endpoint will be connected after the Python backend is deployed.
+    document.getElementById('formView').classList.add('hidden');
+    document.getElementById('successView').classList.remove('hidden');
+    if (tg) tg.MainButton.hide();
+    console.info('FinPilot application draft:', data);
+  });
+  function closeApp(){ if (tg) tg.close(); }
+</script>
+</body>
+</html>
